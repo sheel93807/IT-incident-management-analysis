@@ -1,4 +1,4 @@
-# 📊 Incident Management Analytics Dashboard
+# Incident Management Analytics Dashboard
 
 This project analyzes 24,918 incidents and 141,712 ServiceNow event records using Python, SQL Server, and Power BI.
 
@@ -6,7 +6,7 @@ The goal was to identify trends in SLA performance, reassignment activity, incid
 
 ---
 
-## 🛠 Tools Used
+## Tools Used
 
 - Python
 - SQL Server
@@ -14,7 +14,7 @@ The goal was to identify trends in SLA performance, reassignment activity, incid
 
 ---
 
-## 📚 Dataset
+## Dataset
 
 - Source: UCI Machine Learning Repository
 - Platform: ServiceNow
@@ -24,7 +24,7 @@ The goal was to identify trends in SLA performance, reassignment activity, incid
 
 ---
 
-## 🔑 Key Findings
+## Key Findings
 
 - Incidents with 3+ reassignments averaged **429.20 resolution hours** compared with **94.98 hours** for incidents without reassignment.
 - SLA compliance decreased from **77.07%** to **25.00%** as reassignment activity increased.
@@ -33,50 +33,54 @@ The goal was to identify trends in SLA performance, reassignment activity, incid
 
 ---
 
-## 📈 Dashboard Pages
+## Dashboard Pages
 
 ### Executive Overview
 
-![Executive Overview](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/01_Executive_Overview.png)
+![Executive Overview](01_Executive_Overview.png)
 
 ### Reassignment Analysis
 
-![Reassignment Analysis](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/02_Reassignment_Analysis.png)
+![Reassignment Analysis](02_Reassignment_Analysis.png)
 
 ### Category Performance
 
-![Category Performance](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/03_Category_Performance.png)
+![Category Performance](03_Category_Performance.png)
 
 ### Assignment Group Performance
 
-![Assignment Group Performance](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/04_Assignment_Group_Performance.png)
+![Assignment Group Performance](04_Assignment_Group_Performance.png)
 
 ### Priority & Reopen Analysis
 
-![Priority and Reopen Analysis](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/05_Priority_and_Reopen_Analysis.png)
+![Priority and Reopen Analysis](05_Priority_and_Reopen_Analysis.png)
 
 ### Monthly Performance Trends
 
-![Monthly Performance Trends](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/06_Monthly_Performance_Trends.png)
+![Monthly Performance Trends](06_Monthly_Performance_Trends.png)
 
 ### Data & Methodology
 
-![Data and Methodology](https://raw.githubusercontent.com/sheel93807/incident-management-analytics/main/07_Data_and_Methodology.png)
+![Data and Methodology](07_Data_and_Methodology.png)
 
 
 ---
 
-## 📁 Files Included
+## Files Included
 
-- Power BI Template (.pbit)
-- Dashboard PDF
-- SQL Analysis Script
-- SQL Reporting Views Script
-- Python Notebook
+- [Power BI template (.pbit)](IT_Incident_Managment_Analysis.pbit)
+- [Dashboard PDF](IT_Incident_Managment_Analysis_PowerBI_TO_PDF.pdf)
+- [SQL analysis script](IncidentProject_SQL_Analysis.sql)
+- [SQL reporting views](IncidentProject_SQL_Views.sql)
+- [Python notebook](IncidentProject_Analysis.ipynb)
+
+## Limitations
+
+The dataset covers February 2016–February 2017. Reassignment and reopen comparisons are descriptive associations; they do not establish that those events caused longer resolution times. The findings describe this dataset rather than current ServiceNow performance.
 
 ---
 
-## 👨‍💻 About Me
+## About Me
 
 Jake Sheeler
 
