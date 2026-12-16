@@ -1,89 +1,38 @@
-# Incident Management Analytics Dashboard
+# IT Incident Management Analytics
 
-This project analyzes 24,918 incidents and 141,712 ServiceNow event records using Python, SQL Server, and Power BI.
+**Business question:** Where should service desk leadership investigate operational bottlenecks to improve SLA performance and resolution efficiency?
 
-The goal was to identify trends in SLA performance, reassignment activity, incident categories, assignment group performance, priority management, reopen behavior, and monthly operational performance.
+**Audience:** IT support managers, service delivery leaders and business systems analysts.
 
----
-
-## Tools Used
-
-- Python
-- SQL Server
-- Power BI
-
----
-
-## Dataset
-
-- Source: UCI Machine Learning Repository
-- Platform: ServiceNow
-- Event Records: 141,712
-- Unique Incidents: 24,918
-- Reporting Period: February 2016 – February 2017
-
----
-
-## Key Findings
-
-- Incidents with 3+ reassignments averaged **429.20 resolution hours** compared with **94.98 hours** for incidents without reassignment.
-- SLA compliance decreased from **77.07%** to **25.00%** as reassignment activity increased.
-- Group 70 handled **7,905 incidents** while maintaining **82.88% SLA compliance**.
-- Reopened incidents averaged **457.37 resolution hours** compared with **174.86 hours** for incidents that were not reopened.
-
----
-
-## Dashboard Pages
-
-### Executive Overview
+## Dashboard
 
 ![Executive Overview](01_Executive_Overview.png)
 
-### Reassignment Analysis
+[Reassignments](02_Reassignment_Analysis.png) · [Categories](03_Category_Performance.png) · [Assignment groups](04_Assignment_Group_Performance.png) · [Priority & reopens](05_Priority_and_Reopen_Analysis.png) · [Monthly trends](06_Monthly_Performance_Trends.png) · [Methodology page](07_Data_and_Methodology.png)
 
-![Reassignment Analysis](02_Reassignment_Analysis.png)
+## Findings and business implications
 
-### Category Performance
+| Evidence | Why it matters |
+|---|---|
+| Incidents with 3+ reassignments averaged 429.20 resolution hours versus 94.98 without reassignment (about 4.5 times longer). | Frequent handoffs identify a group of incidents worth investigating for routing and ownership issues. |
+| SLA compliance was 77.07% without reassignment versus 25.00% with 3+ reassignments. | Prioritize high-handoff cases for review; investigate severity and complexity before attributing the gap to routing. |
+| Reopened incidents averaged 457.37 resolution hours versus 174.86 for non-reopened incidents. | Review resolution quality and closure criteria. |
+| Group 70 handled 7,905 incidents with 82.88% SLA compliance. | Investigate whether its practices are transferable, accounting for differences in case mix. |
 
-![Category Performance](03_Category_Performance.png)
+**Recommended action:** Pilot improved routing and escalation guidance, then monitor SLA compliance, median resolution time, reassignment and reopen rates by comparable case categories.
 
-### Assignment Group Performance
+## Technical approach and validation
 
-![Assignment Group Performance](04_Assignment_Group_Performance.png)
+- **ChatGPT-assisted Python:** Converted 141,712 ServiceNow event records into an incident-level dataset. Ordered event histories, selected the latest event per incident and joined aggregated history on incident number.
+- **Join verification:** The saved notebook reports 24,918 joined rows and 24,918 unique incident IDs, confirming no duplicate incident IDs in that output. The design aggregates history before joining to avoid multiplying event rows. This alone does not prove every match is correct.
+- **Data quality:** Profiled missing values, flagged repeated event keys and invalid timestamp sequences. The notebook reports 1,556 incidents without resolution timestamps; valid resolution-time analysis excludes these cases.
+- **SQL Server:** Used seven reporting views, conditional aggregation, GROUP BY, window functions and median calculations. The notebook reports all 24,918 SLA statuses known; resolution-time comparisons use the eligible subset.
+- **Power BI:** Built seven pages to help leadership explore operational performance.
 
-### Priority & Reopen Analysis
+## Project files
 
-![Priority and Reopen Analysis](05_Priority_and_Reopen_Analysis.png)
-
-### Monthly Performance Trends
-
-![Monthly Performance Trends](06_Monthly_Performance_Trends.png)
-
-### Data & Methodology
-
-![Data and Methodology](07_Data_and_Methodology.png)
-
-
----
-
-## Files Included
-
-- [Power BI template (.pbit)](IT_Incident_Managment_Analysis.pbit)
-- [Dashboard PDF](IT_Incident_Managment_Analysis_PowerBI_TO_PDF.pdf)
-- [SQL analysis script](IncidentProject_SQL_Analysis.sql)
-- [SQL reporting views](IncidentProject_SQL_Views.sql)
-- [Python notebook](IncidentProject_Analysis.ipynb)
+[Detailed methodology](METHODOLOGY.md) · [Python notebook](IncidentProject_Analysis.ipynb) · [SQL analysis](IncidentProject_SQL_Analysis.sql) · [SQL views](IncidentProject_SQL_Views.sql) · [Power BI template](IT_Incident_Managment_Analysis.pbit) · [Full dashboard PDF](IT_Incident_Managment_Analysis_PowerBI_TO_PDF.pdf)
 
 ## Limitations
 
-The dataset covers February 2016–February 2017. Reassignment and reopen comparisons are descriptive associations; they do not establish that those events caused longer resolution times. The findings describe this dataset rather than current ServiceNow performance.
-
----
-
-## About Me
-
-Jake Sheeler
-
-M.S. Applied Data Analytics
-
-Project completed October 7, 2026.
+UCI ServiceNow event data covers February 2016–February 2017. Associations do not establish that reassignments or reopens cause delays. Recommendations are proposed, not measured operational improvements.
